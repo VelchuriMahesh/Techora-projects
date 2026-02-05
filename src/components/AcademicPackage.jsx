@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code2, FileText, Presentation, BookOpen, CheckCircle, Sparkles, Timer } from 'lucide-react';
+import { CheckCircle, Sparkles } from 'lucide-react';
 import { PaymentModal } from './PaymentModal';
 
 export const AcademicPackage = () => {

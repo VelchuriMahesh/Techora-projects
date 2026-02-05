@@ -1,14 +1,10 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { 
-  MessageSquare, ClipboardList, Sparkles, ArrowRight, 
-  ShieldCheck, Smartphone, Cpu, GraduationCap, Zap 
-} from 'lucide-react';
+import { MessageSquare, ClipboardList, Sparkles, ArrowRight, ShieldCheck, Smartphone, Cpu, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const ProjectForm = () => {
-  const { register, handleSubmit, formState: { errors } } = useForm();
-  
+const { register, handleSubmit } = useForm();  
   const MY_WHATSAPP_NUMBER = "918310474966";
 
   const onSubmit = (data) => {

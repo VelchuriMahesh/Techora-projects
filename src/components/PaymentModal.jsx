@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Copy, Smartphone, ShieldCheck, ArrowRight, ReceiptText } from 'lucide-react';
+import { X, Copy, Smartphone, ShieldCheck, ReceiptText } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 
 export const PaymentModal = ({ isOpen, onClose, amount, upiId }) => {
@@ -44,7 +44,9 @@ export const PaymentModal = ({ isOpen, onClose, amount, upiId }) => {
                   <h3 className="text-2xl font-black italic tracking-tighter text-blue-400">SECURE CHECKOUT</h3>
                   <p className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em] mt-1">Techora Payment Gateway</p>
                 </div>
-                <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition text-slate-400"><X size={24}/></button>
+                <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition text-slate-400">
+                  <X size={24}/>
+                </button>
               </div>
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 blur-[60px]" />
             </div>
@@ -82,7 +84,7 @@ export const PaymentModal = ({ isOpen, onClose, amount, upiId }) => {
                 </a>
               </div>
 
-              {/* WHATSAPP VERIFICATION LINK (Requested Edit) */}
+              {/* WHATSAPP VERIFICATION LINK */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 justify-center text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-4">
                   <ShieldCheck size={14} /> Secure Encryption Active

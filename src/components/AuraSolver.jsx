@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, X, Sparkles, BrainCircuit, Terminal, Zap, ShieldCheck, Rocket } from 'lucide-react';
-import { PaymentModal } from './PaymentModal';
+import { Send, X, BrainCircuit } from 'lucide-react';
 
 const AURA_KNOWLEDGE = {
   identity: "Techora Projects: Engineering research-grade AI, scalable applications, and full-stack systems. We bridge the gap between advanced research and real-world deployment.",
@@ -14,10 +13,7 @@ const AURA_KNOWLEDGE = {
     web: "Next.js, React, Node.js, Express, MongoDB, and SQL. Secure cloud hosting and high-performance backends."
   },
 
-  PaymentModal:"The B.Tech Final Year Execution Bundle is priced at ₹15,000, discounted from ₹20,000 as part of our startup offer This includes full source code, IEEE/Springer-format research paper, 100+ page documentation, and one-on-one viva preparation.",
-
-
-  legacy: "2+ Years of Excellence. 20+ Projects Completed. Expertise in Healthcare, Finance, Agriculture, Computer Vision, and Remote Sensing.",
+  legacy: "2+ Years of Excellence. 35+ Projects Completed. Expertise in Healthcare, Finance, Agriculture, Computer Vision, and Remote Sensing.",
   
   founder: "Mahesh Velchuri is the Founder & Lead Architect of Techora Projects, with 2+ years of hands-on experience in Deep Learning, Computer Vision, and Full-Stack Engineering. Based in Bengaluru, he specializes in transforming complex research ideas into scalable, production-ready software systems, with a strong focus on clean architecture, real deployment, and long-term maintainability.",
   
@@ -35,7 +31,7 @@ const AURA_KNOWLEDGE = {
     "Suryawave Vision AI Pro (suryawave.me)"
   ],
 
-  academic: "B.Tech Final Year Complete Solution (₹15,000). Includes: Source Code, Research Paper (IEEE/Springer), Professional PPT, 100+ page Document (SRS/Design/Testing), and 1-on-1 Explanation.",
+  academic: "B.Tech Final Year Complete Solution (₹15,000, discounted from ₹20,000). Includes: Source Code, Research Paper (IEEE/Springer), Professional PPT, 100+ page Document (SRS/Design/Testing), and 1-on-1 Explanation.",
   
   partnership: "DionGroups Partnership: Digital Advertising Solutions, precise targeting, and ROI tracking. Official Site: www.diongroups.com.",
   
@@ -57,14 +53,14 @@ export const AuraSolver = () => {
   const processQuery = (q) => {
     const query = q.toLowerCase();
     
-    if (query.includes("price") || query.includes("cost") || query.includes("b.tech") || query.includes("academic")) 
-      return `Our Academic Bundle (₹15,000) includes: ${AURA_KNOWLEDGE.academic}. We also offer Cloud Deployment on AWS/Azure/Vercel.`;
+    if (query.includes("price") || query.includes("cost") || query.includes("b.tech") || query.includes("academic") || query.includes("bundle")) 
+      return `Package Info: ${AURA_KNOWLEDGE.academic}`;
     
     if (query.includes("project") || query.includes("work") || query.includes("done")) 
-      return `Recent high-complexity deliveries include: ${AURA_KNOWLEDGE.projects.slice(0, 4).join(", ")}... and more. Every project follows clean architecture standards.`;
+      return `Legacy Check: We have completed 35+ projects including: ${AURA_KNOWLEDGE.projects.slice(0, 4).join(", ")}... and more.`;
     
     if (query.includes("ai") || query.includes("stack") || query.includes("tech") || query.includes("python")) 
-      return `Technical Stack: AI (${AURA_KNOWLEDGE.stack.ai}), Web (${AURA_KNOWLEDGE.stack.web}), and Mobile (${AURA_KNOWLEDGE.stack.app}). We focus on inference-ready production systems.`;
+      return `Stack Specs: AI (${AURA_KNOWLEDGE.stack.ai}), Web (${AURA_KNOWLEDGE.stack.web}), and Mobile (${AURA_KNOWLEDGE.stack.app}).`;
     
     if (query.includes("mahesh") || query.includes("founder") || query.includes("who")) 
       return AURA_KNOWLEDGE.founder;
@@ -78,7 +74,7 @@ export const AuraSolver = () => {
     if (query.includes("contact") || query.includes("phone") || query.includes("location") || query.includes("email")) 
       return AURA_KNOWLEDGE.contact;
 
-    return "Awaiting valid parameters. I can provide details on our AI Research, Full-Stack Architecture, Academic Packages (₹15K), or the technical legacy of Founder Mahesh Velchuri. What do you require?";
+    return "Analyzing input... I can provide architectural specs on our AI Research, Project Portfolios, ₹15K Academic Bundles, or Founder Mahesh Velchuri's legacy. Please specify parameters.";
   };
 
   const handleAction = () => {
