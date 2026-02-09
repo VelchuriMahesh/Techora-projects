@@ -19,7 +19,7 @@ export const Navbar = () => (
       
       
       <span className="text-xl font-bold tracking-tight text-slate-900">
-        Techora <span className="text-blue-600">Projects</span>
+        WayZen Tech <span className="text-blue-600"></span>
       </span>
     </div>
 

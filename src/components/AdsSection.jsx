@@ -1,137 +1,117 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, TrendingUp, Target, BarChart3, Rocket } from 'lucide-react';
+import { 
+    Instagram, Facebook, Linkedin, Youtube, 
+    Twitter, Send, Zap, Target, BarChart3, MousePointer2 
+} from 'lucide-react';
+
+const platforms = [
+    { icon: <Instagram size={28} />, label: "Instagram", color: "text-[#E4405F]", bg: "bg-[#E4405F]/10" },
+    { icon: <Facebook size={28} />, label: "Meta", color: "text-[#1877F2]", bg: "bg-[#1877F2]/10" },
+    { icon: <Linkedin size={28} />, label: "LinkedIn", color: "text-[#0A66C2]", bg: "bg-[#0A66C2]/10" },
+    { icon: <Youtube size={28} />, label: "YouTube", color: "text-[#FF0000]", bg: "bg-[#FF0000]/10" },
+    { icon: <Twitter size={28} />, label: "X.com", color: "text-[#000000]", bg: "bg-slate-100" },
+    { icon: <Send size={28} />, label: "TikTok", color: "text-[#00F2EA]", bg: "bg-[#00F2EA]/10" },
+];
 
 export const AdsSection = () => {
-  // Animation Variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 }
-    }
-  };
+    
+    // This matches the id="request" in your ProjectForm
+    const handleScrollToForm = () => {
+        const element = document.getElementById('request');
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
 
-  const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: "easeOut" } }
-  };
+    return (
+        <section className="bg-white py-20 overflow-hidden">
+            <div className="max-w-7xl mx-auto px-6">
+                
+                {/* Header Section */}
+                <div className="text-center mb-16">
+                    <motion.div 
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        className="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-[0.3em] mb-4"
+                    >
+                        Ad-Tech Ecosystem
+                    </motion.div>
+                    <h2 className="text-slate-900 text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.9]">
+                        Digital Media <br/>
+                        <span className="text-blue-600 underline decoration-8 underline-offset-[12px]">Dominance.</span>
+                    </h2>
+                </div>
 
-  return (
-    <section id="ads" className="px-6 py-24 bg-slate-950 text-white overflow-hidden relative">
-      {/* Background Decorative Glow */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full -z-10" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-600/10 blur-[120px] rounded-full -z-10" />
+                {/* Vibrant Social Marquee */}
+                <div className="relative mb-20 border-y border-slate-100 py-10 bg-slate-50/30">
+                    <motion.div 
+                        animate={{ x: [0, -1200] }}
+                        transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
+                        className="flex items-center gap-20 whitespace-nowrap"
+                    >
+                        {[...platforms, ...platforms].map((p, i) => (
+                            <div key={i} className="flex items-center gap-5 group cursor-pointer">
+                                <div className={`p-4 rounded-2xl transition-all duration-500 group-hover:rotate-[360deg] group-hover:scale-125 shadow-sm ${p.bg} ${p.color}`}>
+                                    {p.icon}
+                                </div>
+                                <span className="text-slate-900 font-black uppercase italic tracking-tighter text-2xl">
+                                    {p.label}
+                                </span>
+                            </div>
+                        ))}
+                    </motion.div>
+                    {/* Fades for smooth edges */}
+                    <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-white to-transparent z-10" />
+                    <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-white to-transparent z-10" />
+                </div>
 
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16"
-      >
-        {/* Left Side: Content */}
-        <div className="flex-1">
-          <motion.div variants={itemVariants} className="flex items-center gap-2 text-blue-400 font-bold mb-6 uppercase tracking-[0.3em] text-xs">
-            <div className="p-2 bg-blue-500/10 rounded-lg">
-              <TrendingUp size={16} />
+                {/* Medium-Length Strategic Grid */}
+                <div className="grid md:grid-cols-3 gap-8 mb-16">
+                    <motion.div whileHover={{ y: -10 }} className="p-10 rounded-[3rem] bg-slate-50 border border-slate-100 group transition-all">
+                        <div className="w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-200">
+                            <Target size={28} />
+                        </div>
+                        <h4 className="text-slate-900 text-2xl font-black italic uppercase tracking-tighter">Precision AI</h4>
+                        <p className="text-slate-500 mt-4 leading-relaxed font-medium">We use neural mapping to find customers based on behavior, not just keywords.</p>
+                    </motion.div>
+
+                    <motion.div whileHover={{ y: -10 }} className="p-10 rounded-[3rem] bg-slate-900 text-white shadow-2xl shadow-slate-300 relative overflow-hidden group">
+                        <div className="relative z-10">
+                            <div className="w-14 h-14 bg-white/10 text-blue-400 rounded-2xl flex items-center justify-center mb-6">
+                                <Zap size={28} />
+                            </div>
+                            <h4 className="text-2xl font-black italic uppercase tracking-tighter">Instant Scale</h4>
+                            <p className="text-slate-400 mt-4 leading-relaxed font-medium">Breakthrough the noise with high-frequency ad delivery that scales with your ROI.</p>
+                        </div>
+                        <BarChart3 className="absolute -right-8 -bottom-8 text-white/5 group-hover:scale-110 transition-transform" size={180} />
+                    </motion.div>
+
+                    <motion.div whileHover={{ y: -10 }} className="p-10 rounded-[3rem] bg-slate-50 border border-slate-100 group transition-all">
+                        <div className="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-200">
+                            <BarChart3 size={28} />
+                        </div>
+                        <h4 className="text-slate-900 text-2xl font-black italic uppercase tracking-tighter">ROI Mastery</h4>
+                        <p className="text-slate-500 mt-4 leading-relaxed font-medium">Clear, transparent dashboard reporting that tracks every single conversion.</p>
+                    </motion.div>
+                </div>
+
+                {/* CTA Button */}
+                <div className="text-center">
+                    <motion.button 
+                        onClick={handleScrollToForm}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-5 rounded-full font-black uppercase italic tracking-widest text-lg shadow-xl shadow-blue-600/30 flex items-center gap-3 mx-auto transition-colors"
+                    >
+                        Launch Your Campaign <MousePointer2 size={20} />
+                    </motion.button>
+                    <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em] mt-6 italic">
+                        No credit card required to start onboarding
+                    </p>
+                </div>
+
             </div>
-            Business Growth Engine
-          </motion.div>
-
-          <motion.h2 variants={itemVariants} className="text-5xl md:text-7xl font-black mb-8 leading-[1.1] tracking-tighter">
-            Scale Your Brand <br/>
-            <motion.span 
-              animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-              className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-blue-400 bg-[length:200%_auto]"
-            >
-              DionGroups.
-            </motion.span>
-          </motion.h2>
-
-          <motion.p variants={itemVariants} className="text-slate-400 text-xl mb-10 leading-relaxed max-w-xl">
-            Through our exclusive partnership with <span className="text-white font-bold">DionGroups</span>, we provide high-performance digital advertising integration. 
-            <br/><br/>
-            Most teams just build; <span className="text-blue-400 underline decoration-2 underline-offset-8 font-bold">we help you dominate.</span>
-          </motion.p>
-
-          <motion.div variants={itemVariants}>
-            <a 
-              href="https://diongroups.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4 bg-white text-slate-950 px-10 py-5 rounded-[2rem] font-black hover:bg-blue-500 hover:text-white transition-all duration-500 shadow-2xl shadow-blue-500/20"
-            >
-              Explore DionGroups 
-              <motion.div
-                animate={{ x: [0, 5, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              >
-                <ExternalLink size={20} />
-              </motion.div>
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Right Side: Animated Grid */}
-        <div className="flex-1 w-full grid grid-cols-2 gap-6 relative">
-          
-          {/* Precise Targeting Card */}
-          <motion.div 
-            variants={itemVariants}
-            whileHover={{ y: -10, borderColor: "rgba(59, 130, 246, 0.5)" }}
-            className="bg-slate-900/50 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/5 flex flex-col items-center text-center group"
-          >
-            <motion.div 
-              animate={{ rotate: [0, 15, -15, 0] }}
-              transition={{ duration: 4, repeat: Infinity }}
-              className="mb-6 p-4 bg-blue-500/10 rounded-2xl text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-500"
-            >
-              <Target size={40} />
-            </motion.div>
-            <h4 className="font-bold text-lg">Precise <br/> Targeting</h4>
-          </motion.div>
-
-          {/* Real-time ROI Card */}
-          <motion.div 
-            variants={itemVariants}
-            whileHover={{ y: -10, borderColor: "rgba(16, 185, 129, 0.5)" }}
-            className="bg-slate-900/50 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/5 flex flex-col items-center text-center group"
-          >
-            <motion.div 
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="mb-6 p-4 bg-emerald-500/10 rounded-2xl text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors duration-500"
-            >
-              <BarChart3 size={40} />
-            </motion.div>
-            <h4 className="font-bold text-lg">Real-time <br/> ROI</h4>
-          </motion.div>
-
-          {/* Partner Site Branding Card */}
-          <motion.div 
-            variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            className="bg-gradient-to-br from-blue-600 to-indigo-700 p-10 rounded-[2.5rem] col-span-2 text-center relative overflow-hidden group"
-          >
-            <div className="relative z-10">
-              <div className="flex justify-center gap-2 mb-4">
-                 <Rocket className="text-white/50 group-hover:text-white transition-colors" size={20} />
-              </div>
-              <p className="text-xs uppercase font-black tracking-[0.4em] mb-2 opacity-70">Official Partner Ecosystem</p>
-              <h3 className="text-3xl font-black italic tracking-tighter">www.diongroups.com</h3>
-            </div>
-            
-            {/* Animated Glow on Card */}
-            <motion.div 
-              animate={{ x: ["-100%", "200%"] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12"
-            />
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
-  );
+        </section>
+    );
 };

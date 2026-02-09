@@ -1,61 +1,128 @@
 import React from 'react';
-import { Zap, Settings2, FileCode2, LifeBuoy, ShieldCheck } from 'lucide-react';
-
-const TrustCard = ({ icon: Icon, title, desc }) => (
-  <div className="p-6 bg-slate-50 rounded-2xl border border-transparent hover:border-blue-200 hover:bg-white transition-all duration-300 group">
-    <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-      <Icon size={24} />
-    </div>
-    <h3 className="text-xl font-bold mb-2 text-slate-900">{title}</h3>
-    <p className="text-slate-600 text-sm leading-relaxed">{desc}</p>
-  </div>
-);
+import { motion } from 'framer-motion';
+import { 
+    GraduationCap, FileText, Newspaper, Presentation, 
+    TrendingUp, Rocket, Users, Briefcase, 
+    CheckCircle2, Zap, Globe, Award
+} from 'lucide-react';
 
 export const TrustSection = () => {
-  const advantages = [
-    {
-      icon: Zap,
-      title: "Rapid Deployment",
-      desc: "We prioritize your timeline. Our agile development process ensures your project goes from concept to launch in weeks, not months."
-    },
-    {
-      icon: Settings2,
-      title: "True Customization",
-      desc: "No 'cookie-cutter' templates. Every feature is built specifically to solve your unique business or academic challenges."
-    },
-    {
-      icon: FileCode2,
-      title: "Clean Code Architecture",
-      desc: "We deliver industry-standard, well-documented code that is easy to read, maintain, and scale as your user base grows."
-    },
-    {
-      icon: LifeBuoy,
-      title: "Post-Delivery Support",
-      desc: "We don't vanish after deployment. We provide dedicated support windows to ensure your project stays updated and bug-free."
-    }
-  ];
+    const academicFeatures = [
+        "Complete End-to-End Project Build",
+        "IEEE & Springer Research Papers",
+        "60+ Page Technical Documentation",
+        "Professional PPT & Viva Prep",
+        "Personalized Project Guidance"
+    ];
 
-  return (
-    <section className="px-6 py-24 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-2 text-blue-600 font-bold uppercase tracking-widest text-xs mb-3">
-            <ShieldCheck size={16} /> Why Choose Techora Projects?
-          </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
-            Built for reliability. <br/> Designed for <span className="text-blue-600">Growth.</span>
-          </h2>
-        </div>
-        <p className="text-slate-500 max-w-sm text-lg italic border-l-4 border-blue-600 pl-4">
-          "We focus on real technical advantages, ensuring your investment delivers long-term value."
-        </p>
-      </div>
+    return (
+        <section className="bg-white py-24 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-6">
+                
+                {/* Section Header */}
+                <div className="text-center mb-20">
+                    <motion.span 
+                        initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
+                        className="text-blue-600 font-black uppercase tracking-[0.3em] text-[10px] bg-blue-50 px-4 py-2 rounded-full"
+                    >
+                        The Wayzen Advantage
+                    </motion.span>
+                    <h2 className="text-slate-900 text-5xl md:text-7xl font-black italic uppercase tracking-tighter mt-6 leading-none">
+                        Engineered for <br/>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Excellence.</span>
+                    </h2>
+                </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {advantages.map((adv, index) => (
-          <TrustCard key={index} {...adv} />
-        ))}
-      </div>
-    </section>
-  );
+                <div className="grid lg:grid-cols-3 gap-8">
+                    
+                    {/* COLUMN 1: B.TECH ACADEMIC */}
+                    <motion.div whileHover={{ y: -10 }} className="p-8 rounded-[3rem] bg-slate-50 border border-slate-100 relative group overflow-hidden">
+                        <div className="relative z-10">
+                            <div className="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-blue-200">
+                                <GraduationCap size={32} />
+                            </div>
+                            <h3 className="text-slate-900 text-3xl font-black italic uppercase tracking-tighter mb-6">
+                                B.Tech Elite <br/> <span className="text-blue-600">Package</span>
+                            </h3>
+                            <div className="space-y-4">
+                                {academicFeatures.map((item, i) => (
+                                    <div key={i} className="flex items-start gap-3 text-slate-600 font-bold text-sm">
+                                        <CheckCircle2 size={18} className="text-blue-500 shrink-0 mt-0.5" />
+                                        {item}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* COLUMN 2: DIGITAL ADS */}
+                    <motion.div whileHover={{ y: -10 }} className="p-8 rounded-[3rem] bg-slate-900 text-white relative group overflow-hidden">
+                        <div className="relative z-10 h-full flex flex-col">
+                            <div className="w-16 h-16 bg-white/10 text-emerald-400 rounded-2xl flex items-center justify-center mb-8">
+                                <TrendingUp size={32} />
+                            </div>
+                            <h3 className="text-white text-3xl font-black italic uppercase tracking-tighter mb-6">
+                                Growth <br/> <span className="text-emerald-400">Ecosystem</span>
+                            </h3>
+                            <p className="text-slate-400 font-medium mb-8 text-sm leading-relaxed">
+                                High-converting sales machines using algorithmic data targeting and multi-platform omnipresence.
+                            </p>
+                            <div className="mt-auto bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <div className="text-[10px] font-black uppercase tracking-widest text-emerald-400 mb-2">Ad Performance</div>
+                                <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                                    <motion.div initial={{ width: 0 }} whileInView={{ width: "92%" }} className="h-full bg-emerald-400" />
+                                </div>
+                            </div>
+                        </div>
+                        <Globe className="absolute -right-20 -bottom-20 text-white/5 rotate-12" size={300} />
+                    </motion.div>
+
+                    {/* COLUMN 3: WE ARE HIRING (Updated with Link) */}
+                    <motion.div 
+                        whileHover={{ y: -10 }} 
+                        className="p-8 rounded-[3rem] bg-indigo-600 text-white relative group overflow-hidden"
+                    >
+                        <div className="relative z-10 h-full flex flex-col">
+                            <div className="w-16 h-16 bg-white text-indigo-600 rounded-2xl flex items-center justify-center mb-8 shadow-xl">
+                                <Briefcase size={32} />
+                            </div>
+                            <h3 className="text-white text-3xl font-black italic uppercase tracking-tighter mb-4">
+                                Join the <br/> <span className="text-indigo-200">Mission</span>
+                            </h3>
+
+                            <div className="space-y-4 mt-4 mb-8">
+                                <div className="bg-white/10 p-4 rounded-2xl border border-white/20">
+                                    <div className="flex justify-between items-center mb-1">
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-indigo-200">Full Time</span>
+                                        <span className="bg-white text-indigo-600 text-[8px] font-bold px-2 py-1 rounded">2024-2026</span>
+                                    </div>
+                                    <p className="font-black text-md italic">Software Engineer / AI Researcher</p>
+                                </div>
+
+                                <div className="bg-indigo-700/50 p-4 rounded-2xl border border-white/10">
+                                    <div className="flex justify-between items-center mb-1">
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-indigo-200">Part Time</span>
+                                        <span className="bg-indigo-400 text-white text-[8px] font-bold px-2 py-1 rounded">3rd & 4th Yr</span>
+                                    </div>
+                                    <p className="font-black text-md italic">Earn While You Learn Program</p>
+                                </div>
+                            </div>
+
+                            {/* --- UPDATED BUTTON TO LINK --- */}
+                            <a 
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSdesnKFbYga5Zr-kDgmZd_-HvLRkSk6Gkt-kIFKH8RizP7SMA/viewform"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-auto w-full py-4 bg-white text-indigo-600 rounded-2xl font-black uppercase tracking-widest text-[10px] flex items-center justify-center gap-2 hover:bg-indigo-50 transition-all hover:shadow-xl active:scale-95"
+                            >
+                                Apply Now <Rocket size={16} />
+                            </a>
+                        </div>
+                        <Users className="absolute -right-12 -top-12 text-white/10" size={200} />
+                    </motion.div>
+
+                </div>
+            </div>
+        </section>
+    );
 };

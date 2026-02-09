@@ -3,43 +3,92 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Send, X, BrainCircuit } from 'lucide-react';
 
 const AURA_KNOWLEDGE = {
-  identity: "Techora Projects: Engineering research-grade AI, scalable applications, and full-stack systems. We bridge the gap between advanced research and real-world deployment.",
-  mission: "We deliver production-ready systems, not just prototypes. Clean, scalable, and deployment-ready code for ambitious founders, startups, and academic innovators.",
-  hero: "Engineering the future of AI, Apps, and Full-Stack. Every solution is built with precision, performance, and long-term maintainability.",
-  
-  stack: {
-    ai: "Python, TensorFlow, PyTorch. Architectures: CNNs, RNNs, Transformers, GNNs. We build inference-ready systems and MLOps pipelines.",
-    app: "Native (Java, Kotlin, Swift) and Cross-Platform (Flutter, React Native). Full Firebase integration and Store deployment support.",
-    web: "Next.js, React, Node.js, Express, MongoDB, and SQL. Secure cloud hosting and high-performance backends."
+  brand_identity: {
+    primary_name: "WayZen Tech",
+    founder: "Mahesh Velchuri",
+    titles: ["Founder", "Lead Architect", "CEO", "Software Engineer", "AI Researcher"],
+    location: "Bengaluru (BTM), India",
+    tagline: "Engineering the future of AI, Apps, and Full-Stack solutions.",
+    core_mission: "Bridging the gap between complex academic research and scalable production software.",
+    philosophy: ["Clean Architecture", "Research-Grade Precision", "Scalable Blueprints", "IP Protection"]
   },
 
-  legacy: "2+ Years of Excellence. 35+ Projects Completed. Expertise in Healthcare, Finance, Agriculture, Computer Vision, and Remote Sensing.",
-  
-  founder: "Mahesh Velchuri is the Founder & Lead Architect of Techora Projects, with 2+ years of hands-on experience in Deep Learning, Computer Vision, and Full-Stack Engineering. Based in Bengaluru, he specializes in transforming complex research ideas into scalable, production-ready software systems, with a strong focus on clean architecture, real deployment, and long-term maintainability.",
-  
-  projects: [
-    "Machine Translation (Transformers) for Low-Resource Languages",
-    "DeepLip: Real-Time Lip Reading Framework",
-    "EEG-Based Emotional State Detection (Hybrid Deep Neural Architectures)",
-    "Automatic Skin Cancer Detection (Lightweight Deep Learning)",
-    "Chronic Kidney Disease Prediction (CNN, LSTM, Ensemble Models)",
-    "Explainable ML for Fetal Health Classification (CTG Data)",
-    "Alzheimer’s Detection (EfficientNet on MRI Scans)",
-    "Named Entity Recognition (NER) in Medical Records",
-    "Satellite Intelligence: Forest Fire & Flood Risk Detection",
-    "Smart Navigation for Visually Impaired",
-    "Suryawave Vision AI Pro (suryawave.me)"
+  business_metrics: {
+    experience: "2+ Years",
+    successful_deliveries: "35+",
+    success_rate: "100%",
+    speed_optimization: "6-month complexity reduced to weeks",
+    market_reach: "Global (BTM to Worldwide)"
+  },
+
+  technical_stack: {
+    ai_ml: [
+      "Python", "TensorFlow", "PyTorch", "Deep Learning", 
+      "Computer Vision", "Model Deployment", "Neural Mapping", 
+      "MLOps", "Explainable ML", "Ensemble Methods"
+    ],
+    app_development: [
+      "Java", "Kotlin", "Swift", "Flutter", 
+      "React Native", "Firebase", "App Store Deployment"
+    ],
+    full_stack_web: [
+      "Next.js", "React", "Node.js", "Express", 
+      "MongoDB", "SQL", "Cloud Hosting"
+    ]
+  },
+
+  portfolio_projects: [
+    { id: 1, title: "Machine Translation for Low-Resource Languages" },
+    { id: 2, title: "DeepLip – Real-Time Lip Reading Framework" },
+    { id: 3, title: "EEG-Based Emotional State Detection" },
+    { id: 4, title: "Automatic Skin Cancer Detection (Lightweight)" },
+    { id: 5, title: "Chronic Kidney Disease Prediction (Ensemble)" },
+    { id: 6, title: "Explainable ML for Fetal Health (CTG)" },
+    { id: 7, title: "Optimized Alzheimer’s Detection (MRI)" },
+    { id: 8, title: "Named Entity Recognition (Medical Records)" }
   ],
 
-  academic: "B.Tech Final Year Complete Solution (₹15,000, discounted from ₹20,000). Includes: Source Code, Research Paper (IEEE/Springer), Professional PPT, 100+ page Document (SRS/Design/Testing), and 1-on-1 Explanation.",
-  
-  partnership: "DionGroups Partnership: Digital Advertising Solutions, precise targeting, and ROI tracking. Official Site: www.diongroups.com.",
-  
-  why: "Rapid Deployment (weeks, not months), True Customization (No templates), Clean Code Architecture, and Dedicated Post-Delivery Support.",
-  
-  contact: "Phone/WhatsApp: +91 83104 74966. Email: velchurimahesh77@gmail.com. Location: BTM 1st Stage, Bengaluru."
-};
+  service_tiers: {
+    academic_suite: {
+      package_name: "B.Tech Elite / Wayzen Academic Suite",
+      pricing: "₹5,000",
+      includes: [
+        "Full Source Code", "100+ Page Research Report", 
+        "IEEE & Springer Research Papers", "Viva-ready PPT", 
+        "Setup Guide", "Native Assets"
+      ]
+    },
+    corporate_ad_tech: {
+      focus: "Digital Media Dominance",
+      platforms: ["Instagram", "Meta", "LinkedIn", "YouTube", "X.com", "TikTok"],
+      features: ["Neural Behavioral Mapping", "High-frequency Ad Delivery", "ROI Mastery Dashboard"]
+    },
+    hiring_programs: [
+      "Software Engineer / AI Researcher (Full Time 2024-2026)",
+      "Earn While You Learn (Part Time 3rd & 4th Year)"
+    ]
+  },
 
+  contact_onboarding: {
+    email: "velchurimahesh77@gmail.com",
+    phone: "+91 93987 24704",
+    socials: ["LinkedIn", "GitHub"],
+    support_speed: "< 2 Hours via WhatsApp",
+    onboarding_requirements: [
+      "Full Name", "Email", "WhatsApp Number", 
+      "Company/College", "Project Category", 
+      "Target Deadline", "Project Brief", "Budget"
+    ]
+  },
+
+  keywords: [
+    "Problem Solver", "Expertly Crafted Code", "Production-ready", 
+    "High-performance digital products", "Technical Mastery", 
+    "Digital Media Dominance", "Algorithmic Data Targeting", 
+    "Multi-platform Omnipresence", "Technical Onboarding", 
+    "Secure Encryption", "Architecting Solutions"
+  ]
+};
 export const AuraSolver = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -74,7 +123,7 @@ export const AuraSolver = () => {
     if (query.includes("contact") || query.includes("phone") || query.includes("location") || query.includes("email")) 
       return AURA_KNOWLEDGE.contact;
 
-    return "Analyzing input... I can provide architectural specs on our AI Research, Project Portfolios, ₹15K Academic Bundles, or Founder Mahesh Velchuri's legacy. Please specify parameters.";
+    return "Analyzing input... I can provide architectural specs on our AI Research, Project Portfolios, Academic Bundles, or Founder Mahesh Velchuri's legacy. Please specify parameters.";
   };
 
   const handleAction = () => {
@@ -105,7 +154,7 @@ export const AuraSolver = () => {
                   </div>
                   <div>
                     <h3 className="text-white font-black tracking-widest text-lg uppercase italic">AURA Nexus</h3>
-                    <p className="text-[10px] text-emerald-400 font-bold tracking-[0.3em] uppercase">Techora Intelligence Core</p>
+                    <p className="text-[10px] text-emerald-400 font-bold tracking-[0.3em] uppercase">WayZen Tech Intelligence Core</p>
                   </div>
                 </div>
                 <button onClick={() => setIsOpen(false)} className="text-slate-500 hover:text-white transition">

@@ -23,7 +23,7 @@ export const About = () => {
               Building the Future of AI.
             </h2>
             <p className="text-slate-600 text-lg mb-8 leading-relaxed">
-              With over 2 years of hands-on experience in <b>Deep Learning, Computer Vision, and Full-Stack Engineering</b>, I founded Techora Projects to bridge the gap between complex academic research and scalable production software. 
+              With over 2 years of hands-on experience in <b>Deep Learning, Computer Vision, and Full-Stack Engineering</b>, I founded WayZen Tech to bridge the gap between complex academic research and scalable production software. 
               <br/><br/>
               Based in the tech-hub of <b>Bengaluru</b>, I specialize in transforming ambitious ideas into high-performance digital products, ensuring clean architecture and research-grade precision in every line of code.
             </p>
@@ -94,7 +94,7 @@ export const About = () => {
                 <div className="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl">
                     <p className="text-blue-600 font-black text-xl italic uppercase tracking-tighter">Founder & CEO</p>
                     <div className="flex items-center justify-between mt-2">
-                        <span className="text-slate-500 text-xs font-bold uppercase tracking-widest">Techora Projects</span>
+                        <span className="text-slate-500 text-xs font-bold uppercase tracking-widest">WayZen Tech</span>
                         <ExternalLink size={14} className="text-slate-400" />
                     </div>
                 </div>

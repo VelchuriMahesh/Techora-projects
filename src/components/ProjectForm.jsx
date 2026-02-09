@@ -144,7 +144,7 @@ const { register, handleSubmit } = useForm();
                 {/* Organization */}
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Company / College</label>
-                  <input {...register("org")} placeholder="Techora University" className="w-full p-4 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-500/5 border-2 border-transparent focus:border-blue-500/20 outline-none transition-all" />
+                  <input {...register("org")} placeholder=" University" className="w-full p-4 bg-slate-50 rounded-2xl focus:bg-white focus:ring-4 focus:ring-blue-500/5 border-2 border-transparent focus:border-blue-500/20 outline-none transition-all" />
                 </div>
 
                 {/* Category */}
@@ -152,7 +152,7 @@ const { register, handleSubmit } = useForm();
                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Project Category</label>
                   <select {...register("type")} className="w-full p-4 bg-slate-50 rounded-2xl focus:bg-white border-2 border-transparent focus:border-blue-500/20 outline-none appearance-none cursor-pointer">
                     <option value="AI & Deep Learning">AI & Deep Learning</option>
-                    <option value="Final Year Package (15K)">B.Tech Final Year (15K)</option>
+                    <option value="Final Year Package">B.Tech Final Year</option>
                     <option value="Mobile App Development">Mobile App Dev</option>
                     <option value="Full Stack Web">Full Stack Web</option>
                     <option value="Ads & Digital Growth">Ads & Digital Growth</option>
